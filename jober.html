@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نموذج جمع بيانات مزودي خدمات الجر والإسعاف — كلية الإعلام الآلي</title>
+<style>
+/* ===== VARIABLES ===== */
+:root {
+  --primary:    #0d2b5e;
+  --primary-l:  #1a3f8f;
+  --accent:     #1565c0;
+  --gold:       #b8941f;
+  --gold-l:     #d4aa2e;
+  --bg:         #f4f6fb;
+  --white:      #ffffff;
+  --border:     #d0d9ec;
+  --text:       #1a1a2e;
+  --text-muted: #5a6a85;
+  --danger:     #c0392b;
+  --success:    #1a7a4a;
+  --radius:     10px;
+  --shadow:     0 4px 20px rgba(13,43,94,0.12);
+  --shadow-sm:  0 2px 8px rgba(13,43,94,0.08);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-l) 60%, var(--accent) 100%);
+  color: #fff;
+  text-align: center;
+  padding: 0;
+  box-shadow: 0 4px 16px rgba(13,43,94,0.35);
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.header-inner {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 1.5rem 2rem;
+}
+
+/* ===== LOGO ZONE ===== */
+.logo-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.logo-placeholder {
+  width: 90px; height: 90px;
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+  flex-shrink: 0;
+  backdrop-filter: blur(4px);
+}
+.logo-text { text-align: right; }
+.logo-text .univ-name {
+  font-size: clamp(.82rem, 2.2vw, .95rem);
+  font-weight: 600;
+  opacity: .88;
+  letter-spacing: .5px;
+  margin-bottom: .18rem;
+}
+.logo-text .faculty-name {
+  font-size: clamp(1.2rem, 4vw, 1.65rem);
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+
+/* ===== DECORATIVE STRIP ===== */
+.header-strip {
+  height: 5px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-l) 50%, var(--gold) 100%);
+}
+
+/* ===== FORM TITLE BADGE ===== */
+.form-title-badge {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 50px;
+  display: inline-block;
+  padding: .45rem 1.4rem;
+  font-size: .82rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: .5px;
+}
+.header-title {
+  font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+  font-weight: 800;
+  margin-bottom: .4rem;
+}
+.header-subtitle {
+  font-size: clamp(.82rem, 2.4vw, .95rem);
+  opacity: .8;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ===== MAIN CONTENT ===== */
+main {
+  max-width: 720px;
+  margin: 2.5rem auto;
+  padding: 0 1rem 3rem;
+}
+
+/* ===== NOTICE BOX ===== */
+.notice-box {
+  background: linear-gradient(135deg, #e8f0fe, #d2e3fc);
+  border: 1px solid #a8c4f5;
+  border-right: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  gap: .8rem;
+  align-items: flex-start;
+}
+.notice-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: .1rem; }
+.notice-text { font-size: .88rem; color: #1a3a6e; line-height: 1.7; }
+.notice-text strong { color: var(--primary); }
+
+/* ===== FORM CARD ===== */
+.form-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.form-section {
+  padding: 1.8rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.form-section:last-child { border-bottom: none; }
+.form-section-header {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: .8rem;
+  border-bottom: 2px solid var(--bg);
+}
+.section-num {
+  width: 30px; height: 30px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .82rem; font-weight: 800;
+  flex-shrink: 0;
+}
+.section-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.section-icon { font-size: 1.2rem; }
+
+/* ===== FORM FIELDS ===== */
+.fg { margin-bottom: 1.2rem; }
+.fg:last-child { margin-bottom: 0; }
+.fg label {
+  display: block;
+  margin-bottom: .4rem;
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.fg label .req { color: var(--danger); margin-right: .2rem; }
+.fg input, .fg textarea, .fg select {
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: #f9fbff;
+  color: var(--text);
+  font-size: .95rem;
+  font-family: inherit;
+  transition: border-color .2s, box-shadow .2s;
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(21,101,192,.1);
+  background: #fff;
+}
+.fg input.error, .fg textarea.error, .fg select.error {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(192,57,43,.08);
+}
+.fg textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+.fg select option { background: #fff; color: var(--text); }
+.field-hint {
+  margin-top: .35rem;
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+
+/* ===== TWO COLS ===== */
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 540px) {
+  .two-cols { grid-template-columns: 1fr; }
+  .form-section { padding: 1.4rem 1.2rem; }
+}
+
+/* ===== SERVICE TYPE BUTTONS ===== */
+.service-btns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: .7rem;
+  margin-bottom: .3rem;
+}
+.svc-btn {
+  background: #f4f6fb;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: .75rem .9rem;
+  font-weight: 600;
+  font-size: .88rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .2s;
+  text-align: center;
+}
+.svc-btn:hover { border-color: var(--accent); color: var(--accent); background: #eef3fc; }
+.svc-btn.active {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, #e8f0fe, #d2e3fc);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== GPS BUTTON ===== */
+.gps-btn {
+  background: linear-gradient(135deg, #e8f0fe, #d2e3fc);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: .7rem 1rem;
+  font-size: .88rem;
+  font-weight: 600;
+  font-family: inherit;
+  width: 100%;
+  cursor: pointer;
+  margin-bottom: .6rem;
+  transition: all .2s;
+}
+.gps-btn:hover:not(:disabled) { background: linear-gradient(135deg, #d2e3fc, #bbcffa); }
+.gps-btn:disabled { opacity: .6; cursor: not-allowed; }
+.gps-status {
+  display: none;
+  padding: .55rem .85rem;
+  border-radius: 7px;
+  font-size: .82rem;
+  font-weight: 600;
+  margin-bottom: .8rem;
+}
+.gps-status.success { display:block; background:#d4edda; color:#155724; border:1px solid #c3e6cb; }
+.gps-status.error   { display:block; background:#f8d7da; color:#721c24; border:1px solid #f5c6cb; }
+.gps-status.loading { display:block; background:#fff3cd; color:#856404; border:1px solid #ffeaa7; }
+
+/* ===== SUBMIT SECTION ===== */
+.submit-section {
+  padding: 1.8rem 2rem 2rem;
+  background: linear-gradient(135deg, #f7f9ff, #eef3fc);
+  text-align: center;
+}
+.submit-btn {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  border: none;
+  width: 100%;
+  max-width: 340px;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(13,43,94,.3);
+  transition: all .2s;
+  letter-spacing: .3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  margin: 0 auto;
+}
+.submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--primary-l), #1e7de0);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(13,43,94,.4);
+}
+.submit-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.submit-note {
+  margin-top: .9rem;
+  font-size: .78rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.submit-note span { color: var(--danger); }
+
+/* ===== SPINNER ===== */
+.spinner {
+  display: inline-block;
+  width: 18px; height: 18px;
+  border: 3px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== STATUS MSG ===== */
+.status-msg {
+  display: none;
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: .9rem;
+  line-height: 1.6;
+  text-align: right;
+}
+.status-msg.success {
+  display: block;
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  border: 1.5px solid #28a745;
+  color: #155724;
+  border-right: 4px solid #28a745;
+}
+.status-msg.error {
+  display: block;
+  background: #fdf3f3;
+  border: 1.5px solid var(--danger);
+  color: var(--danger);
+  border-right: 4px solid var(--danger);
+}
+.status-msg.warning {
+  display: block;
+  background: #fff8e1;
+  border: 1.5px solid #ffc107;
+  color: #856404;
+  border-right: 4px solid #ffc107;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background: var(--primary);
+  color: rgba(255,255,255,.75);
+  text-align: center;
+  padding: 1.4rem 1rem;
+  font-size: .82rem;
+  line-height: 1.7;
+}
+.site-footer strong { color: #fff; }
+
+/* ===== REQUIRED FIELDS NOTE ===== */
+.required-note {
+  font-size: .8rem;
+  color: var(--text-muted);
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+.required-note span { color: var(--danger); font-weight: 700; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  main { margin: 1.5rem auto; }
+  .logo-zone { gap: .9rem; }
+  .logo-placeholder { width: 72px; height: 72px; font-size: 2rem; }
+  .submit-section { padding: 1.4rem 1.2rem 1.6rem; }
+}
+
+@media print {
+  .submit-section, .gps-btn { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== SITE HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-zone">
+      <!-- ضع صورة شعار الكلية هنا: <img src="logo.png" alt="شعار الكلية" style="width:90px;height:90px;border-radius:50%;"> -->
+      <div class="logo-placeholder" title="شعار الكلية">🎓</div>
+      <div class="logo-text">
+        <div class="univ-name">جامعة سطيف 1 — فرحات عباس</div>
+        <div class="faculty-name">كلية الإعلام الآلي</div>
+      </div>
+    </div>
+    <div class="form-title-badge">📋 استمارة بحثية — مشروع تخرج</div>
+    <h1 class="header-title">نموذج جمع بيانات مزودي خدمات الجر وإسعاف السيارات</h1>
+    <p class="header-subtitle">يُرجى تعبئة الاستمارة بدقة. ستُستخدم المعلومات المُقدَّمة لأغراض بحثية وأكاديمية فقط في إطار مشروع كلية الإعلام الآلي.</p>
+  </div>
+  <div class="header-strip"></div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main>
+
+  <!-- NOTICE -->
+  <div class="notice-box">
+    <span class="notice-icon">ℹ️</span>
+    <p class="notice-text">
+      <strong>تنبيه:</strong> هذه الاستمارة مخصصة لجمع بيانات <strong>مزودي خدمات الجر وإسعاف السيارات</strong> في الجزائر لصالح مشروع أكاديمي بكلية الإعلام الآلي.
+      جميع البيانات المُقدَّمة سرية ولن تُستخدم لأغراض تجارية. للاستفسار: <strong>info@usb.dz</strong>
+    </p>
+  </div>
+
+  <div class="required-note"><span>*</span> الحقول المُعلَّمة بعلامة النجمة إلزامية.</div>
+
+  <!-- FORM CARD -->
+  <div class="form-card">
+    <form id="mainForm" novalidate>
+
+      <!-- SECTION 1: نوع الخدمة -->
+      <div class="form-section">
+        <div class="form-section-header">
+          <div class="section-num">1</div>
+          <span class="section-icon">🔧</span>
+          <span class="section-label">نوع الخدمة المقدَّمة</span>
+        </div>
+
+        <div class="fg">
+          <label>نوع الخدمة <span class="req">*</span></label>
+          <div class="service-btns">
+            <button type="button" class="svc-btn active" data-type="إسعاف السيارة"    onclick="setServiceType(this)">🚗 إسعاف السيارة</button>
+            <button type="button" class="svc-btn"        data-type="ميكانيكي متنقل"   onclick="setServiceType(this)">🔧 ميكانيكي متنقل</button>
+            <button type="button" class="svc-btn"        data-type="قطر السيارات"      onclick="setServiceType(this)">🚜 قطر السيارات</button>
+            <button type="button" class="svc-btn"        data-type="خدمة طوارئ 24/7"  onclick="setServiceType(this)">⚡ طوارئ 24/7</button>
+          </div>
+          <input type="hidden" id="serviceType" value="إسعاف السيارة">
+        </div>
+      </div>
+
+      <!-- SECTION 2: البيانات الشخصية -->
+      <div class="form-section">
+        <div class="form-section-header">
+          <div class="section-num">2</div>
+          <span class="section-icon">👤</span>
+          <span class="section-label">البيانات الشخصية لمقدِّم الخدمة</span>
+        </div>
+
+        <div class="two-cols">
+          <div class="fg">
+            <label for="firstName">الاسم الأول <span class="req">*</span></label>
+            <input type="text" id="firstName" name="firstName" required
+                   placeholder="مثال: محمد" autocomplete="given-name"
+                   data-validation="text">
+          </div>
+          <div class="fg">
+            <label for="lastName">اسم العائلة <span class="req">*</span></label>
+            <input type="text" id="lastName" name="lastName" required
+                   placeholder="مثال: بن علي" autocomplete="family-name"
+                   data-validation="text">
+          </div>
+        </div>
+
+        <div class="fg">
+          <label for="phone">رقم الهاتف <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" required
+                 placeholder="0XXX XXX XXX" autocomplete="tel"
+                 data-validation="phone" dir="ltr" style="text-align:right">
+          <p class="field-hint">أدخل رقم الهاتف المخصص للخدمة (الخط المهني).</p>
+        </div>
+      </div>
+
+      <!-- SECTION 3: الموقع الجغرافي -->
+      <div class="form-section">
+        <div class="form-section-header">
+          <div class="section-num">3</div>
+          <span class="section-icon">📍</span>
+          <span class="section-label">الموقع الجغرافي لتغطية الخدمة</span>
+        </div>
+
+        <div class="two-cols">
+          <div class="fg">
+            <label for="wilaya">الولاية <span class="req">*</span></label>
+            <select id="wilaya" name="wilaya" required data-validation="select">
+              <option value="">— اختر الولاية —</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="baladiya">البلدية <span class="req">*</span></label>
+            <select id="baladiya" name="baladiya" required data-validation="select">
+              <option value="">— اختر الولاية أولاً —</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- GPS -->
+        <div class="gps-status" id="gpsStatus"></div>
+        <button type="button" class="gps-btn" id="gpsBtn" onclick="handleGps()">
+          📍 تحديد موقع نشاطي الرئيسي تلقائياً (اختياري)
+        </button>
+
+        <div class="fg">
+          <label for="place">العنوان أو الموقع الدقيق <span class="req">*</span></label>
+          <textarea id="place" name="place" required
+                    placeholder="صف موقع نشاطك أو منطقة تغطية خدمتك بدقة (حي، شارع، معلم قريب...)"
+                    data-validation="text"></textarea>
+        </div>
+      </div>
+
+      <!-- SECTION 4: وصف الخدمة -->
+      <div class="form-section">
+        <div class="form-section-header">
+          <div class="section-num">4</div>
+          <span class="section-icon">📝</span>
+          <span class="section-label">وصف الخدمة والملاحظات</span>
+        </div>
+
+        <div class="fg">
+          <label for="problem">تفاصيل الخدمة المقدَّمة والتجهيزات المتوفرة</label>
+          <textarea id="problem" name="problem"
+                    placeholder="اذكر نوع المعدات، ساعات العمل، منطقة التغطية، أي معلومات إضافية تراها مناسبة..."
+                    style="min-height:110px"></textarea>
+          <p class="field-hint">هذا الحقل اختياري ولكن يساهم في إثراء الدراسة.</p>
+        </div>
+      </div>
+
+      <!-- SUBMIT SECTION -->
+      <div class="submit-section">
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span id="submitIcon">📤</span>
+          <span id="submitText">إرسال البيانات</span>
+        </button>
+        <p class="submit-note">
+          بالنقر على "إرسال البيانات"، تُقرّ بأن المعلومات المُقدَّمة صحيحة ودقيقة،
+          وتوافق على استخدامها لأغراض <span>أكاديمية بحثية فقط</span> في إطار مشروع كلية الإعلام الآلي.
+        </p>
+        <div class="status-msg" id="statusMsg"></div>
+      </div>
+
+    </form>
+  </div><!-- end form-card -->
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <p><strong>كلية الإعلام الآلي</strong> — جامعة سطيف 1 فرحات عباس</p>
+  <p>جميع البيانات محمية ومخصصة للاستخدام الأكاديمي فقط &copy; 2025–2026</p>
+</footer>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+// ================================================================
+//  CONFIGURATION — عدّل هذا الرابط بعد نشر الـ Google Apps Script
+// ================================================================
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwOlj54Eq8qGFVAEsto7uIFEjHtF7TinhmbiSC7BrVYmQ_8IR6X1dgsLgdr-NXKfbX7/exec';
+
+// ================================================================
+//  WILAYAS DATA — بيانات الولايات والبلديات
+// ================================================================
+const WILAYAS_DATA = {
+  'أدرار': ['أدرار','رقان','تيميمون','بودة','أولف','زاوية كنتة','تسابيت','مطارة','فنوغيل','تامنطيط'],
+  'الشلف': ['الشلف','تنس','بنايرية','بوقادير','واد فضة','الكريمة','بني حواء','العبيبة','حرشون'],
+  'الأغواط': ['الأغواط','آفلو','حاسي الرمل','قلتة سيدي سعد','سيدي مخلوف','تاجموت','برج بوناعامة'],
+  'أم البواقي': ['أم البواقي','عين البيضاء','عين مليلة','عين فكرون','سيقوس','ضلعة','فكيرينة'],
+  'باتنة': ['باتنة','عين التوتة','مروانة','نقاوس','آريس','رأس العيون','بريكة','تيمقاد','ثنية العابد'],
+  'بجاية': ['بجاية','أقبو','سيدي عيش','تيشي','البرج','ضرمون','المعمورة','ورجة','بني معوش'],
+  'بسكرة': ['بسكرة','طولقة','أولاد جلال','سيدي عقبة','الحاجب','قنطرة','زريبة الوادي','أوماش'],
+  'بشار': ['بشار','عبادلة','بني عباس','القنادسة','كرزاز','تاغيت','ايقلي'],
+  'البليدة': ['البليدة','بوفاريك','موزاية','الأربعاء','شفا','واد العلايق','بني تامو','الشريعة'],
+  'البويرة': ['البويرة','أوناس','لقصر','بودربالة','آقبيل','تاغزوت','حاجرة'],
+  'تمنراست': ['تمنراست','عين قزام','إيليزي','إدلس'],
+  'تبسة': ['تبسة','الشريعة','عين زرزة','الونزة','بئر العاتر','ثليجان','قوريج'],
+  'تلمسان': ['تلمسان','مغنية','رمشي','ندرومة','صبرة','أرزيو','بنساكن','منصورة','سبدو'],
+  'تيارت': ['تيارت','مشرة','فرندة','قصر الشلالة','الدحموني','سوق أهراس','مدروسة'],
+  'تيزي وزو': ['تيزي وزو','عزازقة','دراع بن خدة','إيسر','بومرداس','ذراع الميزان'],
+  'الجزائر': ['الجزائر الوسطى','باب الوادي','الحراش','برج البحري','الدار البيضاء','حيدرة','بابا حسن','القبة','بولوغين'],
+  'الجلفة': ['الجلفة','عين وسارة','مسعد','حاسي بحبح','زكار','السرسو','فيض البطمة'],
+  'جيجل': ['جيجل','الميلية','الطاهير','غراونة','تاكسنة','عمير','قاوس'],
+  'سطيف': ['سطيف','عين أزال','بئر العرش','بوعنداس','القلتة','العلمة','أولاد سي أحمد','الأرونيا','بئر ويديان','رأس الواد'],
+  'سعيدة': ['سعيدة','العين الصفراء','حوطة','مولاي سليسن','دوي تحت','الحسين'],
+  'سكيكدة': ['سكيكدة','عزابة','القل','فيلفيلة','بن عزوز','الحروش','رمضان جمال'],
+  'سيدي بلعباس': ['سيدي بلعباس','تلاغ','محمد بن علي','مرحوم','الحاسم','سفيزف','بن بادة'],
+  'عنابة': ['عنابة','سيدي عمار','برحال','شطايبي','الحجار','العلمة'],
+  'قالمة': ['قالمة','عين العربي','الفجوج','بوشقوف','الرحيون','واد الزناتي'],
+  'قسنطينة': ['قسنطينة','ابن زياد','الحامة','زيغود يوسف','عين عبيد','ديدوش مراد'],
+  'المدية': ['المدية','كاف لخضر','بني سليمان','ثنية الحد','بني جلال','شنيت','ميلودة'],
+  'مستغانم': ['مستغانم','عين تادلس','صيادة','سيق','خضراوي','عشعاشة','سيدي علي'],
+  'المسيلة': ['المسيلة','بوسعادة','سيدي عيسى','المعذر','منجلي','اولاد عدي'],
+  'معسكر': ['معسكر','تيقنيف','ماوي','سيق','نسمط','عوف','عين فكان'],
+  'ورقلة': ['ورقلة','حاسي مسعود','النقوسة','الرويسات','تقرت','حاسي بن عبدالله'],
+  'وهران': ['وهران','السانية','عين الترك','بطيوة','بئر الجير','مرسى الكبير','الكرمة'],
+  'البيض': ['البيض','بريزينة','الأبيض سيدي الشيخ','بوكتوب','الشقيق'],
+  'إليزي': ['إليزي','إن أميناس','برج عمر إدريس'],
+  'برج بوعريريج': ['برج بوعريريج','البرج','رأس الوادي','المنصورة','قصر النعمان'],
+  'بومرداس': ['بومرداس','رويبة','الثنية','يسر','إسحاول','نسيغنة'],
+  'الطارف': ['الطارف','الكالة','بن مهيدي','شحمة','الذرعان','بريحان'],
+  'تيندوف': ['تيندوف'],
+  'تيسمسيلت': ['تيسمسيلت','ثنية الحد','الأزهرية','خميستي'],
+  'الوادي': ['الوادي','الرباح','المغير','دبيلة','الطالب العربي','جامعة'],
+  'خنشلة': ['خنشلة','بابار','شلية','أنقاد','المحمل'],
+  'سوق أهراس': ['سوق أهراس','مداوروش','عين زانة','تاورة','ولاجة'],
+  'تيبازة': ['تيبازة','شرشال','بومرداس','عين الطاقة','الكواس','أولاد يعيش'],
+  'ميلة': ['ميلة','فرجيوة','سيدي مروان','الرواشد','شلغوم العيد','عين التين'],
+  'عين الدفلى': ['عين الدفلى','الجمعة','الحجوط','مليانة','خميس مليانة','بلعاس'],
+  'النعامة': ['النعامة','مشرية','عسلة','تيوت','صفيصيفة'],
+  'عين تيموشنت': ['عين تيموشنت','حمام بوحجر','سيدي سالم','أولاد كيحل','المصب'],
+  'غرداية': ['غرداية','متليلي','الغروس','القرارة','بريان','زلفانة'],
+  'غليزان': ['غليزان','جديوية','الرحوية','وادي رهيو','سيدي المحجوب'],
+};
+
+// ===== INIT WILAYAS =====
+(function initWilayas() {
+  const wSel = document.getElementById('wilaya');
+  const bSel = document.getElementById('baladiya');
+  Object.keys(WILAYAS_DATA).sort().forEach(w => {
+    const opt = new Option(w, w);
+    wSel.appendChild(opt);
+  });
+  wSel.addEventListener('change', () => {
+    const list = WILAYAS_DATA[wSel.value] || [];
+    bSel.innerHTML = '<option value="">— اختر البلدية —</option>';
+    list.forEach(b => bSel.appendChild(new Option(b, b)));
+  });
+})();
+
+// ===== SERVICE TYPE =====
+function setServiceType(btn) {
+  document.querySelectorAll('.svc-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('serviceType').value = btn.dataset.type;
+}
+
+// ===== GPS =====
+function handleGps() {
+  const btn = document.getElementById('gpsBtn');
+  const placeInput = document.getElementById('place');
+  const status = document.getElementById('gpsStatus');
+
+  if (!navigator.geolocation) {
+    setGpsStatus('❌ متصفحك لا يدعم خاصية التحديد الجغرافي.', 'error');
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = '⏳ جاري التحديد...';
+  setGpsStatus('🔍 يرجى الانتظار، نحدد موقعك...', 'loading');
+
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude.toFixed(5);
+      const lng = pos.coords.longitude.toFixed(5);
+      const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+      placeInput.value = `خط العرض: ${lat}، خط الطول: ${lng} | رابط الخريطة: ${mapUrl}`;
+      btn.textContent = '✅ تم تحديد الموقع';
+      btn.style.background = 'linear-gradient(135deg, #d4edda, #c3e6cb)';
+      btn.style.borderColor = '#28a745';
+      btn.style.color = '#155724';
+      btn.disabled = false;
+      setGpsStatus('✅ تم تحديد موقعك الجغرافي بنجاح.', 'success');
+    },
+    err => {
+      btn.disabled = false;
+      btn.textContent = '📍 تحديد موقع نشاطي الرئيسي تلقائياً (اختياري)';
+      const msgs = {
+        1: '❌ لم يُسمح بالوصول للموقع — يمكنك الإدخال اليدوي.',
+        2: '❌ تعذّر تحديد الموقع — حاول مجدداً أو أدخل يدوياً.',
+        3: '⏱️ انتهت مهلة التحديد — يرجى الإدخال اليدوي.'
+      };
+      setGpsStatus(msgs[err.code] || '❌ خطأ غير متوقع — أدخل موقعك يدوياً.', 'error');
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  );
+}
+
+function setGpsStatus(text, type) {
+  const el = document.getElementById('gpsStatus');
+  el.textContent = text;
+  el.className = 'gps-status ' + type;
+}
+
+// ===== VALIDATION =====
+function validateForm() {
+  let valid = true;
+  const fields = document.querySelectorAll('[data-validation]');
+  fields.forEach(f => {
+    const v = f.value.trim();
+    const type = f.dataset.validation;
+    let ok = true;
+    if (type === 'text')   ok = v.length >= 2;
+    if (type === 'phone')  ok = /^[\d+\-\s()]{9,}$/.test(v.replace(/\s/g,''));
+    if (type === 'select') ok = v.length > 0;
+    f.classList.toggle('error', !ok);
+    if (!ok) valid = false;
+  });
+  return valid;
+}
+
+// ===== FORM SUBMIT =====
+document.getElementById('mainForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  if (!validateForm()) {
+    showStatus('⚠️ يرجى ملء جميع الحقول الإلزامية بشكل صحيح قبل الإرسال.', 'warning');
+    return;
+  }
+
+  const submitBtn  = document.getElementById('submitBtn');
+  const submitText = document.getElementById('submitIcon');
+  const submitLbl  = document.getElementById('submitText');
+
+  submitBtn.disabled = true;
+  submitText.innerHTML = '<span class="spinner"></span>';
+  submitLbl.textContent = ' جاري إرسال البيانات...';
+
+  const sanitize = t => (typeof t === 'string') ? t.trim().replace(/<[^>]*>/g,'').substring(0,500) : '';
+
+  const payload = {
+    serviceType: sanitize(document.getElementById('serviceType').value),
+    firstName:   sanitize(document.getElementById('firstName').value),
+    lastName:    sanitize(document.getElementById('lastName').value),
+    phone:       sanitize(document.getElementById('phone').value),
+    wilaya:      sanitize(document.getElementById('wilaya').value),
+    baladiya:    sanitize(document.getElementById('baladiya').value),
+    place:       sanitize(document.getElementById('place').value),
+    problem:     sanitize(document.getElementById('problem').value),
+    timestamp:   new Date().toISOString()
+  };
+
+  try {
+    const resp = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+
+    if (resp.ok || resp.type === 'opaque') {
+      showStatus('✅ تم استلام البيانات بنجاح، نشكركم على تعاونكم مع مشروع كلية الإعلام الآلي.', 'success');
+      document.getElementById('mainForm').reset();
+      document.querySelector('.svc-btn').classList.add('active');
+      document.getElementById('serviceType').value = 'إسعاف السيارة';
+      document.getElementById('gpsStatus').className = 'gps-status';
+      const gpsBtn = document.getElementById('gpsBtn');
+      gpsBtn.textContent = '📍 تحديد موقع نشاطي الرئيسي تلقائياً (اختياري)';
+      gpsBtn.style.cssText = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      throw new Error('server_error');
+    }
+  } catch (err) {
+    showStatus('❌ حدث خطأ أثناء الإرسال. يرجى التحقق من اتصالك بالإنترنت والمحاولة مجدداً.', 'error');
+  } finally {
+    submitBtn.disabled = false;
+    submitText.textContent = '📤';
+    submitLbl.textContent = 'إرسال البيانات';
+  }
+});
+
+function showStatus(text, type) {
+  const el = document.getElementById('statusMsg');
+  el.textContent = text;
+  el.className = 'status-msg ' + type;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// Clear error style on input
+document.querySelectorAll('input, textarea, select').forEach(el => {
+  el.addEventListener('input', () => el.classList.remove('error'));
+  el.addEventListener('change', () => el.classList.remove('error'));
+});
+</script>
+</body>
+</html>
